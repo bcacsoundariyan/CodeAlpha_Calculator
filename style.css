@@ -1,0 +1,115 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── Shell ── */
+.wrapper { display: flex; justify-content: center; align-items: center; padding: 2rem; }
+
+.calculator {
+  width: 340px;
+  background: #1c1c1e;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* ── Display ── */
+.display {
+  background: #000;
+  padding: 28px 24px 20px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.expression {
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+  min-height: 22px;
+  word-break: break-all;
+  text-align: right;
+  transition: all 0.15s;
+}
+
+.current {
+  font-size: 52px;
+  font-weight: 300;
+  color: #fff;
+  word-break: break-all;
+  text-align: right;
+  line-height: 1;
+  transition: font-size 0.1s ease;
+  letter-spacing: -1px;
+}
+
+.current.medium { font-size: 38px; }
+.current.small  { font-size: 28px; }
+.current.error  { font-size: 26px; color: #ff6b6b; }
+
+/* ── Button Grid ── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #3a3a3c;
+}
+
+/* ── Base Button ── */
+.btn {
+  border: none;
+  outline: none;
+  height: 82px;
+  font-size: 22px;
+  font-weight: 400;
+  cursor: pointer;
+  font-family: inherit;
+  transition: filter 0.08s, transform 0.06s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:active { filter: brightness(1.35); transform: scale(0.94); }
+
+/* Number buttons */
+.btn.num { background: #333335; color: #fff; }
+.btn.num:hover { background: #3d3d3f; }
+
+/* Function buttons (AC, +/-, %) */
+.btn.fn  { background: #a5a5a5; color: #000; font-size: 20px; }
+.btn.fn:hover { background: #b8b8b8; }
+
+/* Operator buttons */
+.btn.op  { background: #ff9f0a; color: #fff; font-size: 26px; font-weight: 300; }
+.btn.op:hover  { background: #ffb340; }
+.btn.op.active { background: #fff; color: #ff9f0a; }
+
+/* Equals */
+.btn.eq  { background: #ff9f0a; color: #fff; font-size: 30px; font-weight: 300; }
+.btn.eq:hover  { background: #ffb340; }
+
+/* Zero spans 2 cols */
+.btn.zero { grid-column: span 2; text-align: left; padding-left: 30px; }
+
+/* Keyboard press flash */
+.btn.flash { filter: brightness(1.5) !important; transform: scale(0.92) !important; }
+
+/* ── Hint ── */
+.kb-hint {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  padding: 10px 0 14px;
+  background: #1c1c1e;
+  letter-spacing: 0.5px;
+}

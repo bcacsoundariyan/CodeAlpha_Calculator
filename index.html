@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="calculator">
+      <div class="display">
+        <div class="expression" id="expression"></div>
+        <div class="current" id="current">0</div>
+      </div>
+      <div class="buttons">
+        <button class="btn fn"  id="btn-ac">AC</button>
+        <button class="btn fn"  id="btn-sign">+/-</button>
+        <button class="btn fn"  id="btn-pct">%</button>
+        <button class="btn op"  data-op="/">÷</button>
+
+        <button class="btn num" data-num="7">7</button>
+        <button class="btn num" data-num="8">8</button>
+        <button class="btn num" data-num="9">9</button>
+        <button class="btn op"  data-op="*">×</button>
+
+        <button class="btn num" data-num="4">4</button>
+        <button class="btn num" data-num="5">5</button>
+        <button class="btn num" data-num="6">6</button>
+        <button class="btn op"  data-op="-">−</button>
+
+        <button class="btn num" data-num="1">1</button>
+        <button class="btn num" data-num="2">2</button>
+        <button class="btn num" data-num="3">3</button>
+        <button class="btn op"  data-op="+">+</button>
+
+        <button class="btn num zero" data-num="0">0</button>
+        <button class="btn fn"  id="btn-dot">.</button>
+        <button class="btn eq"  id="btn-eq">=</button>
+      </div>
+      <p class="kb-hint">⌨ Keyboard supported</p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
